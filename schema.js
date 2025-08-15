@@ -10,16 +10,20 @@ export const typeDefs = `#graphql
         id: ID!
         title: String!
         platform: [String!]!
+        reviews: [Review!]
     }
     type Review {
         id: ID!
         rating: Int!
         content: String!
+        game: Game!
+        author: Author!
     }
     type Author {
         id: ID!
         name: String!
         verified: Boolean!
+        reviews: [Review!]
     }
     # Not optional: entry points for queries and specify the return types for each query
     # Entry point for the graph - meaning the user can only query from here and then see related data like authors and games
